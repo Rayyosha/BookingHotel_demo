@@ -2,15 +2,27 @@
 
 Mehmonxona xonalarini onlayn bron qilish tizimi.
 
-## Loyiha nima qiladi
+## 1-versiya nima qiladi
 
-Mehmon uchun asosiy imkoniyatlar:
+1. **Bo'sh xonalarni ko'rish** — mehmon kelish va ketish sanasini kiritadi va shu oraliqda bo'sh bo'lgan xonalar raqamlarini ko'radi.
+2. **Bron qilish** — mehmon bo'sh xonani tanlaydi va o'z ma'lumotlarini kiritadi; natijada bron raqami beriladi.
+3. **Bron holatini tekshirish** — mehmon bron raqami orqali bron ma'lumotlari va holatini ko'radi.
 
-1. **Bo'sh xonalarni ko'rish** — kelish va ketish sanasini kiritib, shu oraliqda bo'sh bo'lgan xonalar ro'yxatini olish (xona turi, sig'imi, bir kecha narxi).
-2. **Bron qilish** — tanlangan xonani ko'rsatilgan sanalarga band qilish; natijada bron raqami beriladi.
-3. **Bron holatini tekshirish** — bron raqami orqali bron holatini ko'rish (masalan: tasdiqlangan, bekor qilingan).
+### Bron qoidalari
 
-Batafsil talablar: [docs/requirements.md](docs/requirements.md).
+- Har bir kecha uchun tasdiqlangan bronlar soni sig'imdan (xonalar sonidan) oshmaydi.
+- Bitta mehmonda ko'pi bilan bitta tasdiqlangan bron bo'ladi.
+- Ketish kuni kecha hisoblanmaydi: bir mehmon ketgan kuni boshqasi o'sha xonaga kelishi mumkin.
+- Barcha xonalar band bo'lsa, tizim "Bo'sh xona yo'q" deydi va bronni qabul qilmaydi.
+
+### 1-versiyaga kirmaydi
+
+- xona turlari va narxlar
+- to'lov
+- bronni bekor qilish
+- kutish ro'yxati
+
+Batafsil: [talablar](docs/requirements.md), [atamalar](docs/glossary.md).
 
 ## Talablar
 
@@ -28,7 +40,7 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 PYTHONPATH=src python -m unittest discover -s tests
 ```
 
-> Ilova hozircha boshlang'ich bosqichda: `src/booking_hotel/` paketi bo'sh.
+> Ilova hozircha boshlang'ich bosqichda: `src/booking_hotel/` paketi bo'sh, testlar yo'q.
 > Ishga tushirish buyrug'i funksionallik qo'shilgani sari shu yerda yangilanadi.
 
 ## Loyiha tuzilmasi
@@ -37,8 +49,11 @@ PYTHONPATH=src python -m unittest discover -s tests
 BookingHotel_demo/
 ├── README.md
 ├── docs/
-│   ├── requirements.md     # funksional va nofunksional talablar
-│   ├── architecture.md     # arxitektura tavsifi
+│   ├── requirements.md     # talablar, bron qoidalari, 1-versiya chegarasi
+│   ├── architecture.md     # kontekst diagrammasi va arxitektura
+│   ├── glossary.md         # atamalar lug'ati
+│   ├── team.md             # jamoa mas'uliyati va asboblar ro'yxati
+│   ├── practice-log.md     # amaliy mashg'ulotlar jurnali
 │   └── adr/                # arxitektura qarorlari (ADR)
 ├── src/
 │   └── booking_hotel/      # asosiy Python kodi
@@ -46,9 +61,3 @@ BookingHotel_demo/
 ├── tests/                  # testlar (unittest)
 └── var/                    # ish vaqtidagi ma'lumotlar (git'ga kirmaydi)
 ```
-
-## Hujjatlar
-
-- [Talablar](docs/requirements.md)
-- [Arxitektura](docs/architecture.md)
-- [Arxitektura qarorlari (ADR)](docs/adr/)
